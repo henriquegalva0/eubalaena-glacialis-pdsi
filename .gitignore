@@ -32,3 +32,7 @@ artifacts/novos_testes/molde/*
 artifacts/novos_testes/noaa/*
 !artifacts/novos_testes/noaa/manifesto_gravacoes.csv
 !artifacts/novos_testes/noaa/regra_congelada.json
+# cascata: desenvolvimento e teste no SBNMS
+!artifacts/cascata/
+!artifacts/sbnms/
+artifacts/sbnms/pontuacao/janelas.csv
