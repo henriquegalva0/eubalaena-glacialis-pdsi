@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    "WAT_HZ_04_180627_000000_df100.x.flac"
+  ],
+  "input_rate_hz": 2000,
+  "audio_hours": 24.0,
+  "windows": 172795,
+  "cnn_seed": 42,
+  "block_minutes": 10.0,
+  "seconds_elapsed": 371.04909939999925,
+  "peak_python_memory_mb": 57.46183204650879,
+  "threads": 4
+}

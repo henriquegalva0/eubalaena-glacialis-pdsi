@@ -1,11 +1,21 @@
 import unittest
 
+import numpy as np
 import pandas as pd
 
+from src.long_recording import BlockResampler
+from src.preprocessing import resample
 from src.final_round import COLUMNS, event_metrics, source_intervals, truth_in_coverage
 
 
 class FinalRoundTests(unittest.TestCase):
+    def test_resampling_at_the_ne_offshore_rate_preserves_block_boundaries(self):
+        signal = np.random.default_rng(42).normal(size=37_777)
+        converter = BlockResampler(10_000)
+        pieces = [converter.push(block) for block in np.array_split(signal, 11)]
+        converted = np.concatenate([*pieces, converter.finish()])
+        np.testing.assert_allclose(converted, resample(signal, 10_000), atol=1e-12)
+
     def test_selected_event_can_be_rematched_after_a_closer_event_is_rejected(self):
         truth = pd.DataFrame({"timestamp": [10.0], "uncertain": [False]})
         selected = pd.DataFrame({"timestamp": [10.75]})
