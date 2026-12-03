@@ -1,0 +1,37 @@
+{
+  "inputs": [
+    "77528_Nantucket01_002K_M07_multi_UTCm5_20160218_000000_CH4.wav",
+    "77528_Nantucket01_002K_M07_multi_UTCm5_20160218_001500_CH4.wav"
+  ],
+  "windows": 3595,
+  "blocks": [
+    {
+      "block_minutes": 5.0,
+      "input_rate_hz": 2000,
+      "same_grid": true,
+      "max_abs_diff_cnn": 9.775161743164062e-06,
+      "max_abs_diff_molde": 1.4901161193847656e-06,
+      "same_events": true,
+      "events": {
+        "0.52": 1,
+        "0.2": 341
+      }
+    },
+    {
+      "block_minutes": 7.3,
+      "input_rate_hz": 2000,
+      "same_grid": true,
+      "max_abs_diff_cnn": 9.775161743164062e-06,
+      "max_abs_diff_molde": 1.4901161193847656e-06,
+      "same_events": true,
+      "events": {
+        "0.52": 1,
+        "0.2": 341
+      }
+    }
+  ],
+  "stream_inputs": [
+    "nantucket_30min.flac"
+  ],
+  "equivalent": true
+}
