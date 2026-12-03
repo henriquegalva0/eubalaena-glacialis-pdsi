@@ -36,3 +36,5 @@ artifacts/novos_testes/noaa/*
 !artifacts/cascata/
 !artifacts/sbnms/
 artifacts/sbnms/pontuacao/janelas.csv
+# avaliação final em NE Offshore
+!artifacts/rodada_final/
