@@ -1,0 +1,16 @@
+{
+  "hours": 23.985555555555557,
+  "gap_s": 52.0,
+  "windows": 172636,
+  "confirmed": 21,
+  "possible": 12,
+  "annotations_in_gaps": 0,
+  "score_seconds": 597.3572774999484,
+  "total_seconds": 598.4665941999992,
+  "paired": {
+    "fusao": {
+      "gained": 1,
+      "lost": 0
+    }
+  }
+}

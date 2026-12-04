@@ -1,0 +1,4 @@
+variant,recall_tol_1_5,fa_h_tol_1_5,recall_intervalo,fa_h_intervalo,hora_mais_chamadas_utc,recall_sem_essa_hora
+cnn_media_5,0.66,0.20833333333333334,0.66,0.20833333333333334,5.0,0.7
+molde_2d,0.84,1.4583333333333333,0.84,1.5,,
+cnn_original,0.54,0.08333333333333333,0.54,0.125,,

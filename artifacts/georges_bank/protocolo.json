@@ -1,0 +1,88 @@
+{
+  "created_utc": "2026-12-03T00:45:45+00:00",
+  "objective": "Medir a transferência da configuração escolhida no desenvolvimento para 24 h consecutivas de outro local, data e equipamento (HARP a 845 m), uma única vez.",
+  "development_data": "NOAA NEFSC já avaliada: Nantucket, Hatteras e Brunswick, 96 arquivos de 15 min (24 h). Usada para escolher variante, separação de picos e limiar; deixa de ser teste.",
+  "selection_rule": "Maior recall com até 10 falsos alarmes/h nas 24 h de desenvolvimento; empate: menos falsos alarmes, maior separação, maior limiar.",
+  "test_data": {
+    "audio_url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_georges-bank_201806_wat-hz_narw/ancillary/source-audio/WAT_HZ_04_180627_000000_df100.x.flac",
+    "audio_bytes": 156882756,
+    "annotation_url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_georges-bank_201806_wat-hz_narw/data/NEFSC_GEORGES-BANK_201806_WAT-HZ_upcall-detection-log.csv",
+    "annotation_day": "2018-06-27",
+    "recording_start_utc": "2018-06-27T00:00:00Z",
+    "recording_start_source": "nome do arquivo (180627_000000)",
+    "hours_denominator": "duração efetivamente processada",
+    "annotation_rule": "centro = ponto médio entre início e fim anotados; 'Detected' = confirmada; 'Possibly_Detected' = possível; linhas duplicadas removidas"
+  },
+  "model": {
+    "cnn_checkpoint": "artifacts/cnn/seed_42.pt",
+    "cnn_sha256": "c5a4ab27e71bd8d85ff3144583254da56b13cbe4dfcb2d72ba3223292eefa0c2",
+    "template": "artifacts/novos_testes/molde/frozen.json"
+  },
+  "events": {
+    "definition": "picos locais da sequência de scores (passo 0,5 s) acima do limiar, separados por pelo menos min_gap_s; média móvel de 5 scores aplicada à sequência contínua quando a variante a usa",
+    "matching": "um a um (pareamento máximo), pico a até 1.0 s do centro anotado",
+    "possible_calls": "detecção pareada só com chamada possível não é acerto nem falso alarme; chamadas possíveis ficam fora do recall",
+    "block_processing": "blocos de 10 min; equivalência verificada em artifacts/georges_bank/validacao/equivalencia_blocos.json"
+  },
+  "primary": {
+    "variant": "cnn_media_5",
+    "min_gap_s": 3.0,
+    "threshold": 0.52,
+    "development": {
+      "recall": 0.7971698113207547,
+      "false_alarms_per_hour": 9.333333333333334,
+      "candidates_per_hour": 19.333333333333332,
+      "timestamp_abs_p95_s": 1.0
+    }
+  },
+  "comparators": [
+    {
+      "variant": "molde_2d",
+      "min_gap_s": 10.0,
+      "threshold": 0.27,
+      "development": {
+        "recall": 0.6839622641509434,
+        "false_alarms_per_hour": 9.75,
+        "candidates_per_hour": 18.583333333333332,
+        "timestamp_abs_p95_s": 1.0
+      }
+    },
+    {
+      "variant": "cnn_original",
+      "min_gap_s": 2.0,
+      "threshold": 0.62,
+      "development": {
+        "recall": 0.6698113207547169,
+        "false_alarms_per_hour": 9.541666666666666,
+        "candidates_per_hour": 17.833333333333332,
+        "timestamp_abs_p95_s": 1.0
+      }
+    }
+  ],
+  "budget_fp_h": 10,
+  "reference_goals": {
+    "recall": 0.85,
+    "false_alarms_per_hour": 10,
+    "timestamp_abs_p95_s": 1.5,
+    "note": "Referências para um único dia, não critérios de aprovação. No desenvolvimento, nenhuma configuração alcançou 85% com até 10/h."
+  },
+  "report": [
+    "recall, precisão, falsos alarmes/h e candidatos/h, globais",
+    "acertos/total, falsos alarmes e candidatos por hora UTC",
+    "recall sem a hora com mais chamadas (sensibilidade)",
+    "erro absoluto de horário (mediana e percentil 95) entre os pareados",
+    "sensibilidade: tolerância de 1,5 s; métrica antiga por intervalo (comparação histórica)",
+    "custo: tempo de processamento e candidatos encaminhados à revisão",
+    "auditoria de ~30 candidatos sorteados (semente 2018), estratificados por hora, rotulados como upcall não anotado, navio, outro som biológico, ruído do equipamento ou indeterminado"
+  ],
+  "code_sha256": {
+    "src/events.py": "7ddb3a51157379ad24d8457331b4ce408fea877b0c88f6d11860a836811836ef",
+    "src/long_recording.py": "ed676c279205186446fb6d183552f335aeebbcba22b6c601404222de4c2a8ccb",
+    "src/georges_bank.py": "2efbad3e05cf483eeba595f0574ad0dd04899fe950ef1d01fa673c4a79d9ab0d",
+    "src/operating_curve.py": "9e9169dc43ccb54475f91ae6babb26670b52fd05ba3334e9c0f3dc7fde56114c",
+    "src/preprocessing.py": "10dfa1f3c3aa76e78b959b6b8d321d1958165a8a4ad50535e31e25e2fd5cef30",
+    "src/cnn.py": "607445b2e591eeb83c73e819833901d349b5f28e415fbe2f247e8cb308f35cfe",
+    "src/template_detector.py": "9349834e613219fda727e0f6bc68346727cf13515eb08a368b804daecea44be0",
+    "src/continuous.py": "7d6f6fa8479a7fd6a10b9cdc9cad55e9353c3dc25252816fcf3394828afff783"
+  }
+}

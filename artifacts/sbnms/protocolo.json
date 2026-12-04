@@ -1,0 +1,158 @@
+{
+  "created_utc": "2026-12-03T01:33:07+00:00",
+  "objective": "Testar uma vez, num dia novo, se a cascata (candidatos da CNN ou do molde + classificador) recupera mais chamadas que a CNN sozinha com o mesmo orçamento de falsos alarmes.",
+  "test_day_choice": "Escolhido antes do desenvolvimento da cascata: implantação nunca usada (SBNMS 2008, MARU a 78 m), 24 h contínuas anotadas por inteiro, mais chamadas confirmadas entre as implantações não usadas (129 confirmadas e 55 possíveis em 14 horas).",
+  "overlap_note": "O conjunto C inclui clipes negativos da mesma implantação SBNMS, inclusive deste dia. C nunca entrou em treino nem em ajuste; a CNN, o molde e a cascata não viram este áudio.",
+  "development_data": "24 h da NOAA já avaliadas (Nantucket, Hatteras, Brunswick); Georges Bank 27/06/2018 fica como referência histórica e não entrou no desenvolvimento da cascata.",
+  "test_data": {
+    "prefix": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_sbnms_200712_nopp1_ch10_20080127_narw/",
+    "files": "96 WAV de 15 min, SBNMS_20080127_HHMMSS_CH10.wav",
+    "recording_start_utc": "2008-01-27T05:00:00Z",
+    "file_times": "hora local UTC-5 nos nomes",
+    "annotations": "centro = ponto médio entre início e fim; 'Detected' confirmada, 'Possibly_Detected' possível; duplicatas removidas; janela [0, 24 h)"
+  },
+  "stage1": {
+    "limiar_cnn": 0.52,
+    "limiar_molde": 0.28,
+    "cobertura": 0.910377358490566,
+    "candidatos_h": 27.416666666666668
+  },
+  "budget_fp_h": 10,
+  "primary": {
+    "variant": "fusao_contorno",
+    "features": [
+      "cnn",
+      "molde",
+      "duracao_s",
+      "f_inicio_hz",
+      "f_fim_hz",
+      "inclinacao_hz_s",
+      "regularidade_r2",
+      "energia_db"
+    ],
+    "threshold": 0.09536610555194114,
+    "model": "artifacts/cascata/modelo_fusao_contorno.joblib",
+    "model_sha256": "f636cc536739aa74d937b780664859ab049f5cacb1e85c33c0ef559d6b93aadf",
+    "development": {
+      "pooled_oof": {
+        "threshold": 0.09536610555194114,
+        "recall": 0.8962264150943396,
+        "false_alarms_per_hour": 9.958333333333334,
+        "candidates_per_hour": 17.875,
+        "tp": 190,
+        "fp": 239
+      },
+      "per_site": [
+        {
+          "site": "Brunswick",
+          "threshold": 0.05548849997269671,
+          "recall": 0.9634146341463414,
+          "tp": 79,
+          "fp": 82,
+          "false_alarms_per_hour": 10.25,
+          "candidates_per_hour": 20.125
+        },
+        {
+          "site": "Hatteras",
+          "threshold": 0.05310016035740782,
+          "recall": 0.9361702127659575,
+          "tp": 44,
+          "fp": 36,
+          "false_alarms_per_hour": 4.5,
+          "candidates_per_hour": 10.0
+        },
+        {
+          "site": "Nantucket",
+          "threshold": 3.745827289299448e-05,
+          "recall": 0.8313253012048193,
+          "tp": 69,
+          "fp": 216,
+          "false_alarms_per_hour": 27.0,
+          "candidates_per_hour": 35.625
+        }
+      ]
+    }
+  },
+  "cascade_comparators": [
+    {
+      "variant": "fusao",
+      "features": [
+        "cnn",
+        "molde"
+      ],
+      "threshold": 0.17005098221973802,
+      "model": "artifacts/cascata/modelo_fusao.joblib",
+      "model_sha256": "60c475809223b430355b266fac1ace4906ec66001a6dae9b7511d4ec624ec161",
+      "development": {
+        "pooled_oof": {
+          "threshold": 0.17005098221973802,
+          "recall": 0.8820754716981132,
+          "false_alarms_per_hour": 8.791666666666666,
+          "candidates_per_hour": 16.583333333333332,
+          "tp": 187,
+          "fp": 211
+        },
+        "per_site": [
+          {
+            "site": "Brunswick",
+            "threshold": 0.21147398082901256,
+            "recall": 0.926829268292683,
+            "tp": 76,
+            "fp": 41,
+            "false_alarms_per_hour": 5.125,
+            "candidates_per_hour": 14.625
+          },
+          {
+            "site": "Hatteras",
+            "threshold": 0.14270127727083243,
+            "recall": 0.8936170212765957,
+            "tp": 42,
+            "fp": 23,
+            "false_alarms_per_hour": 2.875,
+            "candidates_per_hour": 8.125
+          },
+          {
+            "site": "Nantucket",
+            "threshold": 0.0180100284616023,
+            "recall": 0.8313253012048193,
+            "tp": 69,
+            "fp": 216,
+            "false_alarms_per_hour": 27.0,
+            "candidates_per_hour": 35.625
+          }
+        ]
+      }
+    }
+  ],
+  "single_stage_comparators": [
+    {
+      "variant": "cnn_media_5",
+      "threshold": 0.52,
+      "min_gap_s": 3.0
+    },
+    {
+      "variant": "molde_2d",
+      "threshold": 0.27,
+      "min_gap_s": 10.0
+    }
+  ],
+  "matching": "um a um, a até 1.0 s do centro anotado; chamadas possíveis fora do recall e detecções pareadas só com elas não contam como falso alarme",
+  "selection_rule": "Etapa 1: menor taxa de candidatos com cobertura >= 90% nas 24 h de desenvolvimento. Etapa 2: regressão logística; limiar com maior recall e até 10 falsos alarmes/h nas predições fora da amostra (deixa um local de fora) das 24 h; principal = maior recall nessas predições, empate pelo menor número de atributos.",
+  "report": [
+    "recall, falsos alarmes/h, candidatos/h por variante",
+    "acertos/total, falsos alarmes e candidatos por hora",
+    "cobertura da etapa 1 (teto de recall da cascata)",
+    "tempo de processamento"
+  ],
+  "code_sha256": {
+    "src/cascade.py": "4319b1ec64847b2630c53a9a1d3ac1c671765d96930eca17f589dbecf48ef719",
+    "src/sbnms_test.py": "c821d770ef6ca1478078d29000052ad3fe2d76847513fd6c79da57f2e5484dc6",
+    "src/events.py": "7ddb3a51157379ad24d8457331b4ce408fea877b0c88f6d11860a836811836ef",
+    "src/long_recording.py": "ed676c279205186446fb6d183552f335aeebbcba22b6c601404222de4c2a8ccb",
+    "src/operating_curve.py": "9e9169dc43ccb54475f91ae6babb26670b52fd05ba3334e9c0f3dc7fde56114c",
+    "src/preprocessing.py": "10dfa1f3c3aa76e78b959b6b8d321d1958165a8a4ad50535e31e25e2fd5cef30",
+    "src/cnn.py": "607445b2e591eeb83c73e819833901d349b5f28e415fbe2f247e8cb308f35cfe",
+    "src/template_detector.py": "9349834e613219fda727e0f6bc68346727cf13515eb08a368b804daecea44be0",
+    "src/continuous.py": "7d6f6fa8479a7fd6a10b9cdc9cad55e9353c3dc25252816fcf3394828afff783"
+  }
+}

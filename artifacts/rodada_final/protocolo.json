@@ -1,0 +1,201 @@
+{
+  "created_utc": "2026-12-03T02:10:48+00:00",
+  "objective": "Comparar a CNN congelada e a fusão simples em uma implantação nova, usando chamados recuperados, falsos alarmes e candidatos à revisão.",
+  "site": "NE Offshore / RWM1 / PMEL Scotian Shelf",
+  "day_start_utc": "2014-09-26T00:00:00Z",
+  "source_doi": "https://doi.org/10.25921/2c09-ng58",
+  "source_metadata": {
+    "file": "NEFSC_NE-OFFSHORE_201406_RWM1_20140926_NARW.json",
+    "bytes": 5443,
+    "version": "1677709676767288",
+    "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/metadata/NEFSC_NE-OFFSHORE_201406_RWM1_20140926_NARW.json"
+  },
+  "audio": [
+    {
+      "file": "RWM1-140925-233604.wav",
+      "bytes": 144000044,
+      "version": "1677777875279229",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140925-233604.wav",
+      "start_utc": "2014-09-25T23:36:04+00:00"
+    },
+    {
+      "file": "RWM1-140926-013609.wav",
+      "bytes": 144000044,
+      "version": "1677777875349999",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-013609.wav",
+      "start_utc": "2014-09-26T01:36:09+00:00"
+    },
+    {
+      "file": "RWM1-140926-033613.wav",
+      "bytes": 144000044,
+      "version": "1677777875288353",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-033613.wav",
+      "start_utc": "2014-09-26T03:36:13+00:00"
+    },
+    {
+      "file": "RWM1-140926-053617.wav",
+      "bytes": 144000044,
+      "version": "1677777875298858",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-053617.wav",
+      "start_utc": "2014-09-26T05:36:17+00:00"
+    },
+    {
+      "file": "RWM1-140926-073621.wav",
+      "bytes": 144000044,
+      "version": "1677777875338311",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-073621.wav",
+      "start_utc": "2014-09-26T07:36:21+00:00"
+    },
+    {
+      "file": "RWM1-140926-093625.wav",
+      "bytes": 144000044,
+      "version": "1677777875341833",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-093625.wav",
+      "start_utc": "2014-09-26T09:36:25+00:00"
+    },
+    {
+      "file": "RWM1-140926-113630.wav",
+      "bytes": 144000044,
+      "version": "1677777875347982",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-113630.wav",
+      "start_utc": "2014-09-26T11:36:30+00:00"
+    },
+    {
+      "file": "RWM1-140926-133634.wav",
+      "bytes": 144000044,
+      "version": "1677777875441414",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-133634.wav",
+      "start_utc": "2014-09-26T13:36:34+00:00"
+    },
+    {
+      "file": "RWM1-140926-153639.wav",
+      "bytes": 144000044,
+      "version": "1677777875364092",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-153639.wav",
+      "start_utc": "2014-09-26T15:36:39+00:00"
+    },
+    {
+      "file": "RWM1-140926-173643.wav",
+      "bytes": 144000044,
+      "version": "1677777875357391",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-173643.wav",
+      "start_utc": "2014-09-26T17:36:43+00:00"
+    },
+    {
+      "file": "RWM1-140926-193647.wav",
+      "bytes": 144000044,
+      "version": "1677777875304365",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-193647.wav",
+      "start_utc": "2014-09-26T19:36:47+00:00"
+    },
+    {
+      "file": "RWM1-140926-213652.wav",
+      "bytes": 144000044,
+      "version": "1677777875335035",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-213652.wav",
+      "start_utc": "2014-09-26T21:36:52+00:00"
+    },
+    {
+      "file": "RWM1-140926-233656.wav",
+      "bytes": 144000044,
+      "version": "1677777875337705",
+      "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/ancillary/source-audio/RWM1-140926-233656.wav",
+      "start_utc": "2014-09-26T23:36:56+00:00"
+    }
+  ],
+  "annotations": {
+    "file": "NEFSC_NE-OFFSHORE_201406_RWM1_20140926_upcall-detection-log.csv",
+    "bytes": 5902,
+    "version": "1677709669075756",
+    "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/products/detections/nefsc_baleen/nefsc_ne-offshore_201406_rwm1_20140926_narw/data/NEFSC_NE-OFFSHORE_201406_RWM1_20140926_upcall-detection-log.csv"
+  },
+  "site_selection": "Escolhido por procedência e cobertura com base no catálogo, sem ler o registro de chamados nem pontuar o áudio.",
+  "provenance_audit": {
+    "aliases_dates_checked": [
+      "rwm1",
+      "140925",
+      "140926",
+      "20140925",
+      "20140926",
+      "2014-09-25",
+      "2014-09-26",
+      "ne-offshore",
+      "ne_offshore",
+      "pmel_scotian-shelf"
+    ],
+    "clip_and_bstar_manifests": {
+      "clips/dataset_A/train/annotations_A_train.csv": {
+        "records": 1767,
+        "signals_of_overlap": 0
+      },
+      "clips/dataset_A/val/annotations_A_val.csv": {
+        "records": 306,
+        "signals_of_overlap": 0
+      },
+      "clips/dataset_B/train/annotations_B_train.csv": {
+        "records": 3309,
+        "signals_of_overlap": 0
+      },
+      "clips/dataset_B/val/annotations_B_val.csv": {
+        "records": 579,
+        "signals_of_overlap": 0
+      },
+      "clips/dataset_C/train/annotations_C_train.csv": {
+        "records": 3000,
+        "signals_of_overlap": 0
+      },
+      "continuous/dataset_B/annotations_B_cont.csv": {
+        "records": 1157,
+        "signals_of_overlap": 0
+      }
+    },
+    "other_audio": "96 arquivos de desenvolvimento em Nantucket, Brunswick e Hatteras. Referências externas anteriores: Georges Bank (2018-06-27), SBNMS (2008-01-27)."
+  },
+  "cnn": {
+    "model": "artifacts/cnn/seed_42.pt",
+    "threshold": 0.52,
+    "min_gap_s": 3.0,
+    "smooth_windows": 5
+  },
+  "molde": {
+    "threshold": 0.27,
+    "min_gap_s": 10.0
+  },
+  "cascades": [
+    {
+      "name": "fusao",
+      "model": "artifacts/cascata/modelo_fusao.joblib",
+      "threshold": 0.17005098221973802,
+      "threshold_cnn": 0.52,
+      "threshold_template": 0.28,
+      "features": [
+        "cnn",
+        "molde"
+      ]
+    }
+  ],
+  "challenger": "Triagem exploratória de 0,45 e 0,40 com os três locais de desenvolvimento, modelo ajustado nos blocos iniciais dos outros locais e limiar nos seus blocos 18–20h. Ambas aumentaram candidatos acima da referência agregada. Variante adicional não selecionada.",
+  "matching": "Pareamento máximo um a um após selecionar os candidatos, a até 1 s do centro. Possíveis excluídos do recall e de falsos alarmes, incluídos em candidatos à revisão.",
+  "coverage": "Horários UTC dos nomes, recorte 00:00–24:00 de 26/09, lacunas preservadas e duração efetiva no denominador.",
+  "tolerance_s": 1.0,
+  "review_reference_candidates_h": 8,
+  "curve_max_candidates_h": 20,
+  "interpretation": "Comparar os pontos congelados. A curva por candidatos/h e falsos alarmes/h é descritiva e não seleciona limiar de produção neste dia.",
+  "code_sha256": {
+    "src/final_round.py": "dd25a29648b0ba02692df95a015051ac2ce82674f1df733f11f80dbe2e488e95",
+    "src/cascade.py": "4319b1ec64847b2630c53a9a1d3ac1c671765d96930eca17f589dbecf48ef719",
+    "src/sbnms_test.py": "c821d770ef6ca1478078d29000052ad3fe2d76847513fd6c79da57f2e5484dc6",
+    "src/events.py": "7ddb3a51157379ad24d8457331b4ce408fea877b0c88f6d11860a836811836ef",
+    "src/long_recording.py": "ed676c279205186446fb6d183552f335aeebbcba22b6c601404222de4c2a8ccb",
+    "src/operating_curve.py": "9e9169dc43ccb54475f91ae6babb26670b52fd05ba3334e9c0f3dc7fde56114c",
+    "src/preprocessing.py": "10dfa1f3c3aa76e78b959b6b8d321d1958165a8a4ad50535e31e25e2fd5cef30",
+    "src/cnn.py": "607445b2e591eeb83c73e819833901d349b5f28e415fbe2f247e8cb308f35cfe",
+    "src/template_detector.py": "9349834e613219fda727e0f6bc68346727cf13515eb08a368b804daecea44be0",
+    "src/continuous.py": "7d6f6fa8479a7fd6a10b9cdc9cad55e9353c3dc25252816fcf3394828afff783"
+  },
+  "models_sha256": {
+    "artifacts/cnn/seed_42.pt": "c5a4ab27e71bd8d85ff3144583254da56b13cbe4dfcb2d72ba3223292eefa0c2",
+    "artifacts/cascata/modelo_fusao.joblib": "60c475809223b430355b266fac1ace4906ec66001a6dae9b7511d4ec624ec161"
+  },
+  "expected_coverage_hours": 23.985555555555557
+}

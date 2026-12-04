@@ -40,3 +40,44 @@
 - **Teste externo NOAA.** Calibração em 8 h de Nantucket e teste em 16 h de Hatteras e Brunswick. A CNN recalibrada atingiu **88,4% de recall e 5,19 alarmes/h**. Com média móvel de cinco scores, atingiu **86,0% e 3,19/h**.
 
 **Nota de apresentação.** Os 239,3 alarmes/h são o ponto de operação original em B*. O resultado NOAA mede outro acervo com limiar calibrado no contínuo. Na análise exploratória de B* com o mesmo limiar dos clipes, a média móvel reduziu os alarmes para 63,6/h e o recall para 84,2%. [Teste original B*](resultados/continuo_bstar.json) · [Curva exploratória B*](figuras/recall_por_falsos_alarmes_bstar.png) · [Teste externo NOAA](resultados/noaa_teste_independente.csv)
+
+## Cascata em gravações de um dia
+
+- Unir os picos da CNN suavizada e os do molde 2D. Uma regressão logística decide quais candidatos entram na lista de revisão.
+- Georges Bank, 24 h. A CNN recuperou 33/50 chamados e o molde recuperou 41/50. Cada detector encontrou chamados que o outro perdeu.
+- SBNMS, 24 h. A CNN recuperou 85/129 chamados e encaminhou 181 candidatos. A fusão simples recuperou 95/129 e encaminhou 159 candidatos.
+- Em SBNMS, a fusão com contorno recuperou os mesmos 95 chamados e encaminhou 210 candidatos. A procedência de 150 clipes de teste de C coincide com quatro arquivos do dia de SBNMS.
+
+[Georges Bank](../artifacts/georges_bank/RELATORIO.md) · [SBNMS](../artifacts/sbnms/RELATORIO.md)
+
+## Teste final em NE Offshore
+
+Dia 26/09/2014 UTC. Foram processadas **23 h 59 min 08 s** de áudio registrado a 10 kHz.
+O dia foi escolhido pela procedência dos arquivos, e o protocolo foi registrado antes do download.
+
+| Configuração | Chamados recuperados | Falsos alarmes/h | Candidatos |
+|---|---:|---:|---:|
+| CNN suavizada | 20/21 (95,2%) | 1,79 | 68 |
+| União CNN ou molde | 21/21 (100%) | 3,46 | 112 |
+| **Fusão simples** | **21/21 (100%)** | **1,75** | **71** |
+
+**Nota de apresentação.** A fusão recuperou um chamado adicional e encaminhou três
+candidatos a mais que a CNN, com um falso alarme a menos. A avaliação completa do dia
+levou cerca de 10 min de pontuação em CPU. A amostra contém 21 chamados confirmados.
+
+[Curvas de recall e revisão](figuras/ne_offshore_operacao.png) · [Resultados](../artifacts/rodada_final/resultado/resultado.csv)
+
+## Conhecimentos da disciplina aplicados
+
+- **Amostragem.** Antialiasing na conversão de 10 kHz para 1 kHz. Os blocos preservam as amostras da reamostragem integral.
+- **FFT e STFT.** A distribuição de energia no tempo e na frequência representa a rampa do upcall.
+- **Correlação 2D.** O molde recupera candidatos complementares aos da CNN.
+- **Convolução 1D e picos.** A suavização e o agrupamento convertem pontuações por janela em horários de eventos.
+
+## Conclusão
+
+A fusão simples melhorou o recall observado nos dois dias em que foi comparada com
+a CNN. A carga de revisão caiu em SBNMS e subiu em três candidatos em NE Offshore.
+O limiar do detector continua sensível às condições da gravação.
+
+[Relatório final](relatorio-final.md)

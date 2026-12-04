@@ -1,0 +1,4 @@
+variant,primary,min_gap_s,threshold,hours,tp,fp,fn,ignored_uncertain,candidates,recall,precision,false_alarms_per_hour,candidates_per_hour,timestamp_abs_median_s,timestamp_abs_p95_s
+cnn_media_5,True,3.0,0.52,24.0,33,5,17,2,40,0.66,0.868421052631579,0.20833333333333334,1.6666666666666667,0.5,0.6999999999999993
+molde_2d,False,10.0,0.27,24.0,41,36,9,3,80,0.82,0.5324675324675324,1.5,3.3333333333333335,0.5,1.0
+cnn_original,False,2.0,0.62,24.0,27,2,23,2,31,0.54,0.9310344827586207,0.08333333333333333,1.2916666666666667,0.5,1.0

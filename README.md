@@ -4,6 +4,9 @@ Seminário da disciplina de **Processamento Digital de Sinais e Imagens** (UFG).
 
 O projeto trata gravações de hidrofone como sinais digitais, converte cada trecho em espectrograma e treina uma rede neural convolucional para separar trechos com **upcall** da baleia-franca-do-Atlântico-Norte (*Eubalaena glacialis*) de trechos com apenas ruído de fundo.
 
+O [relatório final](docs/relatorio-final.md) reúne as avaliações em gravações de um dia, a comparação com a cascata e o custo de revisão.
+Em NE Offshore, a fusão simples recuperou **21/21 chamados**, ante **20/21** pela CNN, com **71 contra 68 candidatos** à revisão.
+
 ## Equipe
 
 | Matrícula | Nome | GitHub |
@@ -18,7 +21,7 @@ O projeto trata gravações de hidrofone como sinais digitais, converte cada tre
 
 A baleia-franca-do-Atlântico-Norte é uma espécie criticamente ameaçada. A monitorização acústica passiva permite acompanhar sua presença 24 h por dia, mas gera mais áudio do que se consegue ouvir manualmente. O upcall é um som curto (~1 s) e de banda estreita, com frequência crescente em torno de 50–250 Hz, imerso em ruído de baixa frequência. O trabalho busca detectá-lo automaticamente.
 
-**Tarefa:** classificação binária de clipes de 3 s.
+O classificador binário recebe janelas de 3 s. No áudio contínuo, picos das pontuações são convertidos em eventos com horário.
 
 - `1`: há upcall;
 - `0`: não há upcall (ruído de fundo, navios e outros sons).
@@ -204,7 +207,29 @@ $anotacoes = Join-Path $dataset 'data/continuous/dataset_B/annotations_B_cont.cs
 & $python -m src.course_demos
 ```
 
-## conhecimentos da disciplina aplicados
+## Avaliação final no áudio contínuo
+
+A CNN e o molde 2D pontuam janelas de 3 s a cada 0,5 s. A cascata reúne os picos de qualquer um
+dos detectores e classifica cada candidato com uma regressão logística sobre as duas pontuações locais.
+O pareamento com as anotações é refeito após selecionar os eventos de cada configuração.
+
+As avaliações de [Georges Bank](artifacts/georges_bank/RELATORIO.md) e [SBNMS](artifacts/sbnms/RELATORIO.md)
+documentam os testes anteriores, incluindo a sobreposição de SBNMS com parte dos clipes de teste de C.
+A rodada final em NE Offshore usa a CNN e a fusão simples com os parâmetros registrados no
+[protocolo](artifacts/rodada_final/protocolo.json) antes da aquisição do áudio. A duração das lacunas
+entre arquivos é descontada das taxas por hora.
+
+```powershell
+$acervo = Join-Path $env:LOCALAPPDATA 'Eubalaenas-PDSI/rodada_final'
+& $python -m unittest discover -s tests
+& $python -m src.final_round baixar --data $acervo
+& $python -m src.final_round avaliar --data $acervo
+```
+
+O comando de avaliação grava os resultados em uma pasta nova. Para reproduzir a execução em um
+clone limpo que já traz os resultados, use o commit do protocolo, `cd70596`, que precede os arquivos de resultado.
+
+## Conhecimentos da disciplina aplicados
 
 Os exemplos abaixo adaptam os exercícios da pasta `oi` a sinais controlados e gravações do projeto. O script `src/course_demos.py` gera as figuras e registra as medições em `artifacts/novos_testes/disciplina/medicoes.json`.
 
@@ -215,8 +240,13 @@ Os exemplos abaixo adaptam os exercícios da pasta `oi` a sinais controlados e g
 | LE06 · DFT em quatro versões | Em uma janela de 256 amostras, a DFT direta e a rFFT concordaram com erro relativo máximo de 6,73 × 10⁻⁸. O espaçamento entre bins é 3,906 Hz e o passo temporal é 32 ms. A crista de um chirp de 120 Hz/s foi estimada em 121,0 Hz/s. | [Da DFT à STFT](docs/figuras/le06_dft_stft.png) |
 | LE11 · Filtros de imagem e tensor de estrutura | Derivadas gaussianas e o tensor de estrutura estimaram a orientação ao longo da crista em dois espectrogramas sintéticos com ruído. As inclinações medianas foram 117,6 Hz/s no chirp e −0,6 Hz/s no tom estacionário. | [Orientação no espectrograma](docs/figuras/le11_tensor_estrutura.png) |
 
+Na rodada final, a reamostragem polifásica traz o áudio de 10 kHz para 1 kHz. A STFT representa a
+rampa do upcall na CNN e na correlação normalizada por molde. A média móvel, a busca de máximos
+locais e o agrupamento de picos convertem pontuações por janela em uma fila de eventos para revisão.
+
 ## Documentos
 
+- [Relatório final](docs/relatorio-final.md) · Procedência dos dados, resultados em gravações de um dia e conclusões.
 - [Texto para os slides finais](docs/slides-finais.md) · Método, resultados por conjunto, limitações e notas de apresentação.
 - [Resultados versionados](docs/resultados) · Métricas, histórico de treino, limiares congelados e tabelas usadas nos slides.
 - [dados.md](dados.md): descrição do dataset.

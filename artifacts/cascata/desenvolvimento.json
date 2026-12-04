@@ -1,0 +1,105 @@
+{
+  "stage1": {
+    "limiar_cnn": 0.52,
+    "limiar_molde": 0.28,
+    "cobertura": 0.910377358490566,
+    "candidatos_h": 27.416666666666668
+  },
+  "budget_fp_h": 10,
+  "variants": {
+    "fusao": {
+      "features": [
+        "cnn",
+        "molde"
+      ],
+      "pooled_oof": {
+        "threshold": 0.17005098221973802,
+        "recall": 0.8820754716981132,
+        "false_alarms_per_hour": 8.791666666666666,
+        "candidates_per_hour": 16.583333333333332,
+        "tp": 187,
+        "fp": 211
+      },
+      "per_site": [
+        {
+          "site": "Brunswick",
+          "threshold": 0.21147398082901256,
+          "recall": 0.926829268292683,
+          "tp": 76,
+          "fp": 41,
+          "false_alarms_per_hour": 5.125,
+          "candidates_per_hour": 14.625
+        },
+        {
+          "site": "Hatteras",
+          "threshold": 0.14270127727083243,
+          "recall": 0.8936170212765957,
+          "tp": 42,
+          "fp": 23,
+          "false_alarms_per_hour": 2.875,
+          "candidates_per_hour": 8.125
+        },
+        {
+          "site": "Nantucket",
+          "threshold": 0.0180100284616023,
+          "recall": 0.8313253012048193,
+          "tp": 69,
+          "fp": 216,
+          "false_alarms_per_hour": 27.0,
+          "candidates_per_hour": 35.625
+        }
+      ],
+      "threshold": 0.17005098221973802
+    },
+    "fusao_contorno": {
+      "features": [
+        "cnn",
+        "molde",
+        "duracao_s",
+        "f_inicio_hz",
+        "f_fim_hz",
+        "inclinacao_hz_s",
+        "regularidade_r2",
+        "energia_db"
+      ],
+      "pooled_oof": {
+        "threshold": 0.09536610555194114,
+        "recall": 0.8962264150943396,
+        "false_alarms_per_hour": 9.958333333333334,
+        "candidates_per_hour": 17.875,
+        "tp": 190,
+        "fp": 239
+      },
+      "per_site": [
+        {
+          "site": "Brunswick",
+          "threshold": 0.05548849997269671,
+          "recall": 0.9634146341463414,
+          "tp": 79,
+          "fp": 82,
+          "false_alarms_per_hour": 10.25,
+          "candidates_per_hour": 20.125
+        },
+        {
+          "site": "Hatteras",
+          "threshold": 0.05310016035740782,
+          "recall": 0.9361702127659575,
+          "tp": 44,
+          "fp": 36,
+          "false_alarms_per_hour": 4.5,
+          "candidates_per_hour": 10.0
+        },
+        {
+          "site": "Nantucket",
+          "threshold": 3.745827289299448e-05,
+          "recall": 0.8313253012048193,
+          "tp": 69,
+          "fp": 216,
+          "false_alarms_per_hour": 27.0,
+          "candidates_per_hour": 35.625
+        }
+      ],
+      "threshold": 0.09536610555194114
+    }
+  }
+}

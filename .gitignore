@@ -22,3 +22,19 @@ artifacts/novos_testes/referencia_codigo/*
 !artifacts/novos_testes/referencia_codigo/*.py
 .venv/
 __pycache__/
+# teste de 24 h em Georges Bank: protocolo, desenvolvimento, validação e resultados
+!artifacts/georges_bank/
+artifacts/georges_bank/pontuacao/janelas.csv
+!artifacts/novos_testes/molde/
+artifacts/novos_testes/molde/*
+!artifacts/novos_testes/molde/frozen.json
+!artifacts/novos_testes/noaa/
+artifacts/novos_testes/noaa/*
+!artifacts/novos_testes/noaa/manifesto_gravacoes.csv
+!artifacts/novos_testes/noaa/regra_congelada.json
+# cascata: desenvolvimento e teste no SBNMS
+!artifacts/cascata/
+!artifacts/sbnms/
+artifacts/sbnms/pontuacao/janelas.csv
+# avaliação final em NE Offshore
+!artifacts/rodada_final/
